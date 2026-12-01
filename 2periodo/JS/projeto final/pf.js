@@ -1,8 +1,8 @@
 
-const quarto = document.getElementById("quarto");
-const personagem = document.querySelector(".personagem");
-const canvas = document.getElementById("iluminacao");
-const ctx = canvas.getContext("2d");
+ quarto = document.getElementById("quarto");
+ personagem = document.querySelector(".personagem");
+ canvas = document.getElementById("iluminacao");
+ ctx = canvas.getContext("2d");
 
 // Posição inicial do personagem
 let x = 380;
@@ -92,8 +92,8 @@ function desenharLanterna() {
     );
 
     // Tamanho do feixe
-    let distancia = 380;
-    let abertura = 0.40;
+    let distancia = 280;
+    let abertura = 0.30;
 
     // Pontas do cone de iluminação
     let x1 = centroX + Math.cos(angulo - abertura) * distancia;

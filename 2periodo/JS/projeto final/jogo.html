@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Room</title>
+    <link rel="stylesheet" href="pf.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div>
+            <div>
+                <img src="img/play.png" alt="Iniciar" class="play">
+                <img src="img/pause.png" alt="Pausar" class="pause">
+            </div>
+
+            <h1>FIND ROOM</h1>
+
+            <img src="img/sair.png" alt="Sair" class="sair">
+        </div>
+        
+        <p>Encontre os objetos antes que o tempo acabe!</p>
+    </header>
+
+    <main>
+
+        <section class="painel">
+            <div class="informacao">
+                <h3>Tempo</h3>
+                <span id="tempo">00:45</span>
+            </div>
+        </section>
+
+        <section class="jogo">
+
+            <div class="quarto" id="quarto">
+
+                <img src="img/quarto1.png" alt="Quarto" class="fundo">
+
+                <div class="personagem">
+                    <img src="img/boneco.png" alt="Personagem">
+                </div>
+
+                <div class="borboleta objeto">
+                    <img src="img/borboleta.png" alt="Borboleta">
+                </div>
+
+                <div class="chave objeto">
+                    <img src="img/chave.png" alt="Chave">
+                </div>
+
+                <div class="fone objeto">
+                    <img src="img/fone.png" alt="Fone">
+                </div>
+
+                <div class="livro objeto">
+                    <img src="img/livro.png" alt="Livro">
+                </div>
+
+                <div class="oculos objeto">
+                    <img src="img/oculos.png" alt="Óculos">
+                </div>
+
+                <canvas id="iluminacao"></canvas>
+
+            </div>
+
+        </section>
+
+        <section class="lista">
+            <h3>Encontre os objetos:</h3>
+
+            <div id="listaObjetos">
+                <span>🔑 Chave</span>
+                <span>📕 Livro</span>
+                <span>🦋 Borboleta</span>
+                <span>🎧 Fone</span>
+                <span>🕶️ Óculos</span>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="pf.js"></script>
+</body>
+</html>

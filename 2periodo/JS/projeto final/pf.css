@@ -3,12 +3,13 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    /*border: 1px solid black;*/
 }
 
 .creepster-regular {
-  font-family: "Creepster", system-ui;
-  font-weight: 400;
-  font-style: normal;
+    font-family: "Creepster", system-ui;
+    font-weight: 400;
+    font-style: normal;
 }
 
 body {
@@ -20,6 +21,16 @@ body {
 
 header {
     padding: 20px;
+}
+
+header > div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    width: 650px;
+    gap: 120px;
 }
 
 header h1 {
@@ -34,6 +45,11 @@ header p {
     color: #bdbdcc;
 }
 
+.play, .pause, .sair {
+    width: 50px;
+    height: 50px;
+}
+
 main {
     width: 90%;
     max-width: 1000px;
@@ -46,7 +62,6 @@ main {
     gap: 40px;
     margin: 20px;
 }
-
 
 .informacao span {
     display: block;
@@ -74,93 +89,90 @@ main {
     background-size: 40px 40px;
 }
 
-.moveis {
+.objeto {
     position: absolute;
-    border: 4px solid #59402e;
-    border-radius: 8px;
+    z-index: 2;
 }
 
-.cama {
-    width: 190px;
-    height: 130px;
-    background: #6486a8;
-    top: 30px;
-    left: 30px;
+
+.quarto {
+    position: relative;
 }
 
-.mesa {
-    width: 130px;
-    height: 90px;
-    background: #805638;
-    top: 35px;
-    right: 35px;
-}
-
-.armario {
-    width: 100px;
-    height: 190px;
-    background: #986b46;
-    bottom: 25px;
-    right: 30px;
-}
-
-.tapete {
-    width: 230px;
-    height: 120px;
-    background: #a85d65;
-    bottom: 25px;
-    left: 35px;
-    border-radius: 15px;
+.fundo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    top: 0;
+    left: 0;
+    z-index: 0;
 }
 
 .personagem {
     position: absolute;
-    top: 190px;
-    left: 380px;
-    font-size: 35px;
-    z-index: 4;
-    pointer-events: none;
+    width: 90px;
+    height: 110px;
+    top: 170px;
+    left: 230px;
+    z-index: 2;
 }
 
-#iluminacao {
-    position: absolute;
-    top: 0;
-    left: 0;
+.personagem img,
+.objeto img {
     width: 100%;
     height: 100%;
-    z-index: 3;
-    pointer-events: none;
+    object-fit: contain;
 }
 
 .objeto {
     position: absolute;
-    font-size: 25px;
-    z-index: 1;
+    z-index: 2;
+    cursor: pointer;
 }
 
-.objeto:nth-of-type(6) {
-    top: 90px;
-    left: 270px;
+.livro {
+    width: 50px;
+    height: 50px;
+    top: 30px;
+    left: 30px;
 }
 
-.objeto:nth-of-type(7) {
-    top: 210px;
-    left: 600px;
+.oculos {
+    width: 45px;
+    height: 45px;
+    top: 35px;
+    right: 35px;
 }
 
-.objeto:nth-of-type(8) {
-    bottom: 50px;
-    left: 350px;
+.borboleta {
+    width: 45px;
+    height: 45px;
+    bottom: 25px;
+    right: 30px;
 }
 
-.objeto:nth-of-type(9) {
-    top: 160px;
-    right: 180px;
+.fone {
+    width: 50px;
+    height: 50px;
+    bottom: 25px;
+    left: 35px;
 }
 
-.objeto:nth-of-type(10) {
-    bottom: 60px;
-    right: 250px;
+.chave {
+    width: 25px;
+    height: 25px;
+    top: 190px;
+    left: 380px;
+}
+
+#iluminacao {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
 }
 
 .escuridao {
