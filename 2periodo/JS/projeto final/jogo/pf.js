@@ -86,13 +86,27 @@ function desenharLanterna() {
     let centroY = y + personagem.offsetHeight / 2;
 
     // Direção da lanterna
-    let angulo = Math.atan2(
-        mouseY - centroY,
-        mouseX - centroX
-    );
+let angulo = Math.atan2(
+    mouseY - centroY,
+    mouseX - centroX
+);
+
+// Limita a movimentação a 90 graus para o oeste
+let diferenca = Math.atan2(
+    Math.sin(angulo - Math.PI),
+    Math.cos(angulo - Math.PI)
+);
+
+diferenca = Math.max(
+    -Math.PI / 4,
+    Math.min(diferenca, Math.PI / 4)
+);
+
+angulo = Math.PI + diferenca;
+
 
     // Tamanho do feixe
-    let distancia = 180;
+    let distancia = 150;
     let abertura = 0.30;
 
     // Pontas do cone de iluminação
@@ -133,21 +147,23 @@ function desenharLanterna() {
 let idTempo = null;
 let segundos = 50; 
 
+document.getElementById("pause").addEventListener("click", function pause() {
+  clearInterval(idTempo); // Para o intervalo usando o ID correto
+  idTempo = null;         // Libera a variável para o botão Play funcionar de novo
+});
+
 tempo = document.getElementById("tempo")
 document.getElementById("play").addEventListener("click",function play(){
 
    if (idTempo) return; 
 
   idTempo = setInterval(() => {
-    segundos -= 1; // Soma 3 segundos a cada execução
+    segundos -= 1;
     tempo.innerHTML = "00:" + segundos;
-  }, 1000);
-});
-
-
-document.getElementById("pause").addEventListener("click", function pause() {
-  clearInterval(idTempo); // Para o intervalo usando o ID correto
-  idTempo = null;         // Libera a variável para o botão Play funcionar de novo
+  }, 1000)
+  if(segundos<=0){
+    pause();
+  }
 });
 
 
