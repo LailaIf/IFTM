@@ -152,7 +152,7 @@ document.getElementById("pause").addEventListener("click", function pause() {
 
 
 document.getElementById("sair").addEventListener("click", function sair() {
-  window.open('index.html')
+  window.open('../index/index.html')
 });
 
 document.getElementById("chave").addEventListener("click", function achar() {
