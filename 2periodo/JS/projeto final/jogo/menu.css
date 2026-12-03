@@ -1,0 +1,66 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    color: white;
+    z-index: 4;
+}
+
+.telaInicial {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    z-index: 4;
+}
+
+.telaInicial h1 {
+    font-family: Creepster, cursive;
+    font-size: 60px;
+    
+}
+
+.telaInicial p {
+    margin: 20px 0 35px;
+    font-size: 14px;
+    font-family:  'Arial Narrow Bold', sans-serif;
+}
+
+.telaInicial button {
+    width: 220px;
+    padding: 15px;
+    border: 1px solid white;
+    border-radius: 8px;
+    background: #191919;
+    color: white;
+    font: 30px Creepster, cursive;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.telaInicial button:hover {
+    background: darkred;
+    transform: scale(1.08);
+    box-shadow: 0 0 20px red;
+}
+
+@media screen and (max-width: 600px) {
+    .panelInfo .contentPanel p {
+        font-size: 30px !important;
+    }
+
+    .panelInfo .contentPanel p.textoInstrucao {
+        font-size: 15px !important;
+    }
+
+    .panelInfo .contentPanel button {
+        font-size: 21px;
+    }
+}

@@ -24,7 +24,7 @@ document.getElementById("btnTestar").addEventListener("click", function() {
     medio.innerHTML = "MÉDIO";
 
     medio.addEventListener("click", function() {
-        window.location.href = "../quarto2/quarto2.html";
+        window.location.href = "../medio e dificil/jogoM.html";
     });
 
     // Botão Difícil
@@ -32,7 +32,7 @@ document.getElementById("btnTestar").addEventListener("click", function() {
     dificil.innerHTML = "DIFÍCIL";
 
     dificil.addEventListener("click", function() {
-        window.location.href = "../quarto3/quarto3.html";
+        window.location.href = "../medio e dificil/jogoD.html";
     });
 
     conteudo.appendChild(facil);
