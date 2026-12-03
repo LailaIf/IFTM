@@ -1,35 +1,29 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Find Room</title>
-    <link rel="stylesheet" href="jogo.css">  <link rel="stylesheet" href="../jalertwifi/css/teste.css">
-    
+    <link rel="stylesheet" href="jogo.css">
+    <link rel="stylesheet" href="../jalertwifi/css/teste.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
 </head>
 <body>
-
     <header>
         <div>
             <div>
                 <img src="../img/play.png" alt="Iniciar" id="play">
                 <img src="../img/pause.png" alt="Pausar" id="pause">
             </div>
-
             <h1>FIND ROOM</h1>
-
             <img src="../img/sair.png" alt="Sair" id="sair">
         </div>
-        
-        <p>Encontre os objetos antes que o tempo acabe!</p>
+        <p>Encontre todos os pares antes que o tempo acabe!</p>
     </header>
 
     <main>
-
         <section class="painel">
             <div class="informacao">
                 <h3>Tempo</h3>
@@ -38,55 +32,101 @@
         </section>
 
         <section class="jogo">
-
-            <div class="quarto" id="quarto">
-
-                <img src="../img/quarto1.png" alt="Quarto" class="fundo">
-
-                <div class="personagem">
-                    <img src="../img/boneco.png" alt="Personagem">
-                </div>
-
-                <div class="borboleta objeto">
-                    <img src="../img/borboleta.png" id="borboleta">
-                </div>
-
-                <div class="chave objeto">
-                    <img src="../img/chave.png" id="chave">
-                </div>
-
-                <div class="fone objeto">
-                    <img src="../img/fone.png" id="fone">
-                </div>
-
-                <div class="livro objeto">
-                    <img src="../img/livro.png" id="livro">
-                </div>
-
-                <div class="oculos objeto">
-                    <img src="../img/oculos.png" id="oculos">
-                </div>
-
-                <canvas id="iluminacao"></canvas>
-
+            <div class="memoria" id="memoria">
+                <button class="carta" type="button" data-par="chave" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/borboleta.png" alt="">
+                        </span>
+                    </span>
+                </button>
+                <button class="carta" type="button" data-par="chave" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/borboleta.png" alt="">
+                        </span>
+                    </span>
+                </button>
+                <button class="carta" type="button" data-par="livro" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/livro.png" alt="">
+                        </span>
+                    </span>
+                </button>
+                <button class="carta" type="button" data-par="livro" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/livro.png" alt="">
+                        </span>
+                    </span>
+                </button>
+                <button class="carta" type="button" data-par="fone" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/oculos.png" alt="">
+                        </span>
+                    </span>
+                </button>
+                <button class="carta" type="button" data-par="fone" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/oculos.png" alt="">
+                        </span>
+                    </span>
+                </button>
+                <button class="carta" type="button" data-par="oculos" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/chave.png" alt="">
+                        </span>
+                    </span>
+                </button>
+                <button class="carta" type="button" data-par="oculos" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/chave.png" alt="">
+                        </span>
+                    </span>
+                </button>
+                <button class="carta" type="button" data-par="borboleta" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/fone.png" alt="">
+                        </span>
+                    </span>
+                </button>
+                <button class="carta" type="button" data-par="borboleta" aria-label="Carta fechada">
+                    <span class="cartaInterna">
+                        <span class="frente">?</span>
+                        <span class="verso">
+                            <img src="../img/fone.png" alt="">
+                        </span>
+                    </span>
+                </button>
             </div>
-
         </section>
 
         <section class="lista">
-            <h3>Encontre os objetos:</h3>
-
+            <h3>Pares encontrados:</h3>
             <div id="listaObjetos">
                 <span id="chaveSpan">🔑 Chave</span>
                 <span id="livroSpan">📕 Livro</span>
-                <span id="borboletaSpan">🦋 Borboleta</span>
                 <span id="foneSpan">🎧 Fone</span>
                 <span id="oculosSpan">🕶️ Óculos</span>
+                <span id="borboletaSpan">🦋 Borboleta</span>
             </div>
         </section>
-
     </main>
-
     <script src="jogo.js"></script>
 </body>
 </html>

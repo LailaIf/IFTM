@@ -5,12 +5,6 @@
     box-sizing: border-box;
 }
 
-.creepster-regular {
-    font-family: "Creepster", system-ui;
-    font-weight: 400;
-    font-style: normal;
-}
-
 body {
     background: rgb(41, 41, 41);
     color: white;
@@ -33,18 +27,16 @@ header > div {
 }
 
 header h1 {
-    color: rgb(255, 255, 255);
+    color: white;
     font-size: 55px;
     letter-spacing: 2px;
-    font-family: Creepster;
+    font-family: Creepster, cursive;
 }
 
 header p {
     margin-top: 8px;
     color: #bdbdcc;
     font-family: Arial, sans-serif;
-    width: 400px;
-    margin: auto;
 }
 
 #play, #pause, #sair {
@@ -74,124 +66,85 @@ main {
     font-family: Arial, sans-serif;
 }
 
-h3{
+h3 {
     font-family: Arial, sans-serif;
 }
+
 .jogo {
     display: flex;
     justify-content: center;
+    margin: 20px auto;
 }
 
-.quarto {
+.memoria {
     width: 550px;
-    height: 445px;
-    background: black;
-    border: 1px solid black;
-    border-radius: 10px;
-    position: relative;
-    overflow: hidden;
-    background-image:
-        linear-gradient(#ffffff12 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff12 1px, transparent 1px);
-    background-size: 40px 40px;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    gap: 12px;
+    padding: 20px;
+    background: #151515;
+    border: 2px solid #555;
+    border-radius: 12px;
 }
 
-.objeto {
-    position: absolute;
-    z-index: 2;
-}
-
-
-.quarto {
-    position: relative;
-}
-
-.fundo {
-    position: absolute;
+.carta {
     width: 100%;
-    height: 100%;
-    object-fit: fill;
-    top: 0;
-    left: 0;
-    z-index: 0;
-}
-
-.personagem {
-    position: absolute;
-    width: 90px;
-    height: 110px;
-    top: 170px;
-    left: 230px;
-    z-index: 2;
-}
-
-.personagem img,
-.objeto img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.objeto {
-    position: absolute;
-    z-index: 2;
+    aspect-ratio: 1 / 1;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    perspective: 1000px;
     cursor: pointer;
 }
 
-.livro {
-    width: 50px;
-    height: 50px;
-    top: 30px;
-    left: 30px;
-}
-
-.oculos {
-    width: 45px;
-    height: 45px;
-    top: 35px;
-    right: 35px;
-}
-
-.borboleta {
-    width: 45px;
-    height: 45px;
-    bottom: 25px;
-    right: 30px;
-}
-
-.fone {
-    width: 50px;
-    height: 50px;
-    bottom: 25px;
-    left: 35px;
-}
-
-.chave {
-    width: 25px;
-    height: 25px;
-    top: 190px;
-    left: 380px;
-}
-
-#iluminacao {
-    position: absolute;
-    inset: 0;
+.cartaInterna {
+    display: block;
     width: 100%;
     height: 100%;
-    z-index: 3;
-    pointer-events: none;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.45s;
 }
 
-.escuridao {
+.carta.virada .cartaInterna,
+.carta.encontrada .cartaInterna {
+    transform: rotateY(180deg);
+}
+
+.frente, .verso {
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-        circle 100px at 50% 50%,
-        transparent 0%,
-        rgba(0, 0, 0, 0.96) 100%
-    );
-    z-index: 3;
-    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    backface-visibility: hidden;
+    font-size: 38px;
+}
+
+.frente {
+    background: #292b40;
+    border: 2px solid darkred;
+    color: white;
+    font-family: Creepster, cursive;
+    font-size: 48px;
+}
+
+.verso {
+    background: #444;
+    border: 2px solid #f6d365;
+    transform: rotateY(180deg);
+}
+
+.carta.encontrada {
+    cursor: default;
+}
+
+.carta.encontrada .verso {
+    background: #285b32;
+    border-color: #82cf3d;
 }
 
 .lista {
@@ -204,7 +157,6 @@ h3{
     gap: 15px;
     flex-wrap: wrap;
     margin-top: 15px;
-    
 }
 
 #listaObjetos span {
@@ -212,4 +164,53 @@ h3{
     padding: 12px;
     border-radius: 8px;
     font-family: Arial, sans-serif;
+}
+
+#listaObjetos span.encontrado {
+    background: rgb(132, 207, 61);
+    color: black;
+}
+
+@media (max-width: 750px) {
+    header > div {
+        width: 100%;
+        gap: 20px;
+    }
+
+    header h1 {
+        font-size: 42px;
+    }
+
+    #play, #pause, #sair {
+        width: 40px;
+        height: 40px;
+    }
+
+    .memoria {
+        width: 100%;
+    }
+
+    .frente, .verso {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 420px) {
+    header > div {
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    #play, #pause, #sair {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+img{
+    width: 50px;
+    height: 50px;
 }

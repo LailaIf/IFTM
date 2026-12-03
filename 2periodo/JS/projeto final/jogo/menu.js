@@ -29,24 +29,9 @@ function criarPainel(titulo, mensagem, botoes) {
 
 function escolherNivel() {
     criarPainel("ESCOLHA A DIFICULDADE", "", [
-        {
-            texto: "FÁCIL",
-            acao: function() {
-                mostrarInstrucoes("facil", 40);
-            }
-        },
-        {
-            texto: "MÉDIO",
-            acao: function() {
-                mostrarInstrucoes("medio", 30);
-            }
-        },
-        {
-            texto: "DIFÍCIL",
-            acao: function() {
-                mostrarInstrucoes("dificil", 20);
-            }
-        }
+        { texto: "FÁCIL", acao: function() { mostrarInstrucoes("facil", 40); } },
+        { texto: "MÉDIO", acao: function() { mostrarInstrucoes("medio", 30); } },
+        { texto: "DIFÍCIL", acao: function() { mostrarInstrucoes("dificil", 20); } }
     ]);
 }
 
@@ -54,27 +39,22 @@ function mostrarInstrucoes(nivel, duracao) {
     document.querySelector(".panelInfo").remove();
 
     criarPainel("COMO JOGAR",
-        "Encontre os 5 objetos da lista antes que o tempo acabe. Use W, A, S e D ou as setas para movimentar o personagem. Mova o mouse para direcionar a lanterna. Clique em PLAY para começar, em PAUSE para pausar o jogo e EXIT para voltar à escolha de níveis.",
+        "Encontre os 5 pares de cartas iguais antes que o tempo acabe. Clique em duas cartas para virá-las. Se forem diferentes, elas voltarão para o verso. Se forem iguais, ficarão abertas. Use PLAY para começar, PAUSE para parar o tempo e EXIT para voltar à escolha de níveis.",
         [{
             texto: "COMEÇAR",
             acao: function() {
-
                 if (nivel === "facil") {
                     window.location.href = "jogo.html?tempo=" + duracao;
-                }
-
-                else if (nivel === "medio") {
+                } else if (nivel === "medio") {
                     window.location.href = "jogoM.html?tempo=" + duracao;
-                }
-
-                else if (nivel === "dificil") {
+                } else {
                     window.location.href = "jogoD.html?tempo=" + duracao;
                 }
-
             }
         }]
     );
 }
+
 document.getElementById("jogar").addEventListener("click", function() {
     this.disabled = true;
     escolherNivel();

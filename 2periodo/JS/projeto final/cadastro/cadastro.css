@@ -48,3 +48,42 @@ form a {
     color: white;
     text-decoration: none;
 }
+
+form button {
+    width: 220px;
+    margin-top: 15px;
+    padding: 10px;
+    border: 2px solid white;
+    border-radius: 8px;
+    background: #252525;
+    color: white;
+    font-family: Creepster;
+    font-size: 22px;
+    cursor: pointer;
+}
+form button:hover {
+    background: darkred;
+    box-shadow: 0 0 15px red;
+}
+
+
+form {
+    width: 300px;
+    padding: 30px;
+    display: flex;              
+    flex-direction: column;     
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 10px dashed blue;    
+    animation: piscar-borda 0.5s infinite;              
+}
+
+@keyframes piscar-borda {
+  0%, 100% {
+    border-color: #e63946; 
+  }
+  50% {
+    border-color: blue;   
+  }
+}
